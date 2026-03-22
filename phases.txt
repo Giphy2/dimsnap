@@ -1,0 +1,28 @@
+Phase 1: Foundation
+├── Setup Qt development environment
+├── Basic window with system tray icon
+└── Global hotkey registration (e.g., Ctrl+Shift+D)
+
+Phase 2: Screen Capture Overlay
+├── Capture full screen as semi-transparent overlay
+├── Draw draggable selection rectangle
+├── Real-time pixel dimensions display
+└── Keyboard controls (Esc to cancel, Enter to capture)
+
+Phase 3: Unit Conversion System
+├── Detect screen DPI (per monitor)
+├── Add unit selector (px/mm/in)
+├── Live unit conversion during drag
+└── Display both dimensions on overlay
+
+Phase 4: Save & Export
+├── Copy to clipboard
+├── Save to file (PNG, JPEG)
+├── Basic annotation tools (optional)
+└── Settings persistence
+
+Phase 5: Cross-Platform Polish
+├── Windows: Native look and feel
+├── Linux: X11/Wayland compatibility
+├── macOS: Metal/Swift integration
+└── Installer packages for each OS

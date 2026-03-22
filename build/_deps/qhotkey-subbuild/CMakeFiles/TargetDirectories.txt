@@ -1,0 +1,3 @@
+/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/CMakeFiles/qhotkey-populate.dir
+/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/CMakeFiles/edit_cache.dir
+/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/CMakeFiles/rebuild_cache.dir

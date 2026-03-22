@@ -1,0 +1,8 @@
+# Hashes of file build rules.
+2e3ef1fb9c1e21fb0bdbc8b7a378339e CMakeFiles/dimsnap_autogen
+2e3ef1fb9c1e21fb0bdbc8b7a378339e CMakeFiles/dimsnap_autogen_timestamp_deps
+acfc9dc60eb5e07b9a83e4125af42a06 _deps/qhotkey-build/CMakeFiles/qhotkey_autogen
+acfc9dc60eb5e07b9a83e4125af42a06 _deps/qhotkey-build/CMakeFiles/qhotkey_autogen_timestamp_deps
+069f65f352f0d92c91ac2e589a138c3b _deps/qhotkey-build/qhotkey_autogen/timestamp
+9727f9072baec1869614799c59f86fab dimsnap_autogen/3YJK5W5UP7/qrc_resources.cpp
+ed34c6ca4b0b4ccd08eb5ae0532f52be dimsnap_autogen/timestamp

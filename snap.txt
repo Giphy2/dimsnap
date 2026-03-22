@@ -1,0 +1,1225 @@
+# Phase 5: Cross-Platform Polish 🎯
+## Phase 5 Overview
+
+We'll create:
+1. **Platform Abstraction Layer** - Unified API for OS-specific features
+2. **Windows** - Native taskbar integration, dark mode, installer
+3. **Linux** - X11/Wayland detection, AppImage, DEB, RPM packages
+4. **macOS** - Native menubar, retina support, DMG installer
+5. **Universal Build System** - CMake configuration for all platforms
+
+## Step 1: Platform Abstraction Layer
+
+**include/platformmanager.h**
+```cpp
+#ifndef PLATFORMMANAGER_H
+#define PLATFORMMANAGER_H
+
+#include <QObject>
+#include <QString>
+#include <QVersionNumber>
+
+class PlatformManager : public QObject
+{
+    Q_OBJECT
+
+public:
+    enum Platform {
+        Windows,
+        macOS,
+        Linux,
+        Unknown
+    };
+    
+    enum LinuxDisplayServer {
+        X11,
+        Wayland,
+        Unknown
+    };
+    
+    static PlatformManager* instance();
+    
+    // Platform detection
+    Platform currentPlatform() const;
+    QString platformName() const;
+    QString platformVersion() const;
+    
+    // Linux specific
+    LinuxDisplayServer linuxDisplayServer() const;
+    bool isWayland() const;
+    bool isX11() const;
+    
+    // macOS specific
+    bool isRetinaDisplay() const;
+    qreal devicePixelRatio() const;
+    
+    // Windows specific
+    bool isWindows10OrGreater() const;
+    bool isDarkModeEnabled() const;
+    
+    // File paths
+    QString applicationDataPath() const;
+    QString cachePath() const;
+    QString logsPath() const;
+    
+    // System integration
+    bool installStartupItem(bool enable);
+    bool isStartupItemInstalled() const;
+    
+signals:
+    void displayServerChanged(LinuxDisplayServer server);
+    void themeChanged(bool isDarkMode);
+
+private:
+    explicit PlatformManager(QObject *parent = nullptr);
+    ~PlatformManager();
+    
+    static PlatformManager *m_instance;
+    Platform m_platform;
+    LinuxDisplayServer m_linuxServer;
+};
+
+#endif // PLATFORMMANAGER_H
+```
+
+**src/platformmanager.cpp**
+```cpp
+#include "platformmanager.h"
+#include <QGuiApplication>
+#include <QOperatingSystemVersion>
+#include <QStandardPaths>
+#include <QDir>
+#include <QDebug>
+
+#ifdef Q_OS_WIN
+#include <windows.h>
+#include <dwmapi.h>
+#endif
+
+#ifdef Q_OS_LINUX
+#include <QX11Info>
+#include <QProcess>
+#endif
+
+#ifdef Q_OS_MAC
+#include <QProcess>
+#include <QFile>
+#endif
+
+PlatformManager* PlatformManager::m_instance = nullptr;
+
+PlatformManager::PlatformManager(QObject *parent)
+    : QObject(parent)
+{
+#ifdef Q_OS_WIN
+    m_platform = Windows;
+#elif defined(Q_OS_MAC)
+    m_platform = macOS;
+#elif defined(Q_OS_LINUX)
+    m_platform = Linux;
+#else
+    m_platform = Unknown;
+#endif
+
+    // Detect Linux display server
+    if (m_platform == Linux) {
+#ifdef Q_OS_LINUX
+        if (QX11Info::isPlatformX11()) {
+            m_linuxServer = X11;
+        } else {
+            // Check for Wayland
+            QProcess process;
+            process.start("echo", QStringList() << "$XDG_SESSION_TYPE");
+            process.waitForFinished();
+            QString output = process.readAllStandardOutput().trimmed();
+            if (output.contains("wayland", Qt::CaseInsensitive)) {
+                m_linuxServer = Wayland;
+            } else {
+                m_linuxServer = Unknown;
+            }
+        }
+#endif
+    }
+}
+
+PlatformManager::~PlatformManager()
+{
+}
+
+PlatformManager* PlatformManager::instance()
+{
+    if (!m_instance) {
+        m_instance = new PlatformManager();
+    }
+    return m_instance;
+}
+
+PlatformManager::Platform PlatformManager::currentPlatform() const
+{
+    return m_platform;
+}
+
+QString PlatformManager::platformName() const
+{
+    switch (m_platform) {
+        case Windows: return "Windows";
+        case macOS: return "macOS";
+        case Linux: return "Linux";
+        default: return "Unknown";
+    }
+}
+
+QString PlatformManager::platformVersion() const
+{
+    QOperatingSystemVersion os = QOperatingSystemVersion::current();
+    return QString("%1.%2.%3").arg(os.majorVersion())
+                              .arg(os.minorVersion())
+                              .arg(os.microVersion());
+}
+
+PlatformManager::LinuxDisplayServer PlatformManager::linuxDisplayServer() const
+{
+    return m_linuxServer;
+}
+
+bool PlatformManager::isWayland() const
+{
+    return m_linuxServer == Wayland;
+}
+
+bool PlatformManager::isX11() const
+{
+    return m_linuxServer == X11;
+}
+
+bool PlatformManager::isRetinaDisplay() const
+{
+#ifdef Q_OS_MAC
+    // On macOS, check if any screen has devicePixelRatio > 1.0
+    const auto screens = QGuiApplication::screens();
+    for (QScreen *screen : screens) {
+        if (screen->devicePixelRatio() > 1.0) {
+            return true;
+        }
+    }
+#endif
+    return false;
+}
+
+qreal PlatformManager::devicePixelRatio() const
+{
+    QScreen *primaryScreen = QGuiApplication::primaryScreen();
+    return primaryScreen ? primaryScreen->devicePixelRatio() : 1.0;
+}
+
+bool PlatformManager::isWindows10OrGreater() const
+{
+#ifdef Q_OS_WIN
+    QOperatingSystemVersion win10(QOperatingSystemVersion::Windows, 10, 0);
+    return QOperatingSystemVersion::current() >= win10;
+#else
+    return false;
+#endif
+}
+
+bool PlatformManager::isDarkModeEnabled() const
+{
+#ifdef Q_OS_WIN
+    // Windows dark mode detection
+    HKEY hKey;
+    DWORD value = 0;
+    DWORD size = sizeof(value);
+    if (RegOpenKeyEx(HKEY_CURRENT_USER, 
+                     L"Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+                     0, KEY_READ, &hKey) == ERROR_SUCCESS) {
+        RegQueryValueEx(hKey, L"AppsUseLightTheme", nullptr, nullptr, 
+                       reinterpret_cast<LPBYTE>(&value), &size);
+        RegCloseKey(hKey);
+        return value == 0;
+    }
+#elif defined(Q_OS_MAC)
+    // macOS dark mode detection
+    QProcess process;
+    process.start("defaults", QStringList() << "read" << "-g" << "AppleInterfaceStyle");
+    process.waitForFinished();
+    QString output = process.readAllStandardOutput().trimmed();
+    return output.contains("Dark", Qt::CaseInsensitive);
+#endif
+    return false;
+}
+
+QString PlatformManager::applicationDataPath() const
+{
+    QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    QDir dir(path);
+    if (!dir.exists()) {
+        dir.mkpath(".");
+    }
+    return path;
+}
+
+QString PlatformManager::cachePath() const
+{
+    QString path = QStandardPaths::writableLocation(QStandardPaths::CacheLocation);
+    QDir dir(path);
+    if (!dir.exists()) {
+        dir.mkpath(".");
+    }
+    return path;
+}
+
+QString PlatformManager::logsPath() const
+{
+    QString path = applicationDataPath() + "/logs";
+    QDir dir(path);
+    if (!dir.exists()) {
+        dir.mkpath(".");
+    }
+    return path;
+}
+
+bool PlatformManager::installStartupItem(bool enable)
+{
+#ifdef Q_OS_WIN
+    QSettings registry("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                       QSettings::NativeFormat);
+    if (enable) {
+        registry.setValue("DimSnap", QCoreApplication::applicationFilePath());
+    } else {
+        registry.remove("DimSnap");
+    }
+    return true;
+    
+#elif defined(Q_OS_MAC)
+    QString plistPath = QDir::homePath() + "/Library/LaunchAgents/com.dimsnap.plist";
+    if (enable) {
+        QFile plist(plistPath);
+        if (plist.open(QIODevice::WriteOnly)) {
+            QTextStream stream(&plist);
+            stream << "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+                   << "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" "
+                   << "\"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
+                   << "<plist version=\"1.0\">\n<dict>\n"
+                   << "    <key>Label</key><string>com.dimsnap</string>\n"
+                   << "    <key>ProgramArguments</key><array>\n"
+                   << "        <string>" << QCoreApplication::applicationFilePath() << "</string>\n"
+                   << "    </array>\n"
+                   << "    <key>RunAtLoad</key><true/>\n"
+                   << "    <key>KeepAlive</key><false/>\n"
+                   << "</dict>\n</plist>\n";
+            plist.close();
+            
+            // Load the launch agent
+            QProcess::execute("launchctl", QStringList() << "load" << plistPath);
+        }
+    } else {
+        QProcess::execute("launchctl", QStringList() << "unload" << plistPath);
+        QFile::remove(plistPath);
+    }
+    return true;
+    
+#elif defined(Q_OS_LINUX)
+    QString autostartPath = QDir::homePath() + "/.config/autostart/dimsnap.desktop";
+    if (enable) {
+        QFile desktop(autostartPath);
+        if (desktop.open(QIODevice::WriteOnly)) {
+            QTextStream stream(&desktop);
+            stream << "[Desktop Entry]\n"
+                   << "Type=Application\n"
+                   << "Name=DimSnap\n"
+                   << "Comment=Precision Screenshot Tool\n"
+                   << "Exec=" << QCoreApplication::applicationFilePath() << "\n"
+                   << "Icon=dimsnap\n"
+                   << "Hidden=false\n"
+                   << "NoDisplay=false\n"
+                   << "X-GNOME-Autostart-enabled=true\n";
+            desktop.close();
+            return true;
+        }
+    } else {
+        QFile::remove(autostartPath);
+    }
+#endif
+    return false;
+}
+
+bool PlatformManager::isStartupItemInstalled() const
+{
+#ifdef Q_OS_WIN
+    QSettings registry("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+                       QSettings::NativeFormat);
+    return registry.contains("DimSnap");
+    
+#elif defined(Q_OS_MAC)
+    QString plistPath = QDir::homePath() + "/Library/LaunchAgents/com.dimsnap.plist";
+    return QFile::exists(plistPath);
+    
+#elif defined(Q_OS_LINUX)
+    QString autostartPath = QDir::homePath() + "/.config/autostart/dimsnap.desktop";
+    return QFile::exists(autostartPath);
+#endif
+    return false;
+}
+```
+
+## Step 2: Platform-Specific Native Integration
+
+### Windows Native Features
+
+**include/windowsintegration.h**
+```cpp
+#ifndef WINDOWSINTEGRATION_H
+#define WINDOWSINTEGRATION_H
+
+#ifdef Q_OS_WIN
+
+#include <QObject>
+#include <windows.h>
+
+class WindowsIntegration : public QObject
+{
+    Q_OBJECT
+
+public:
+    static WindowsIntegration* instance();
+    
+    // Taskbar integration
+    void setTaskbarProgress(int percentage);
+    void setTaskbarOverlayIcon(const QString &iconPath);
+    void flashTaskbarWindow();
+    
+    // Window effects
+    void enableAcrylicBlur(HWND hwnd);
+    void setDarkTitleBar(HWND hwnd);
+    
+    // Registry operations
+    bool setFileAssociation(const QString &extension, const QString &appName);
+    bool removeFileAssociation(const QString &extension);
+    
+private:
+    explicit WindowsIntegration(QObject *parent = nullptr);
+    ~WindowsIntegration();
+    
+    static WindowsIntegration *m_instance;
+    HWND m_mainWindow;
+};
+
+#endif // Q_OS_WIN
+#endif // WINDOWSINTEGRATION_H
+```
+
+**src/windowsintegration.cpp**
+```cpp
+#ifdef Q_OS_WIN
+
+#include "windowsintegration.h"
+#include <QDebug>
+#include <shellapi.h>
+#include <shlobj.h>
+
+#pragma comment(lib, "shell32.lib")
+#pragma comment(lib, "dwmapi.lib")
+
+WindowsIntegration* WindowsIntegration::m_instance = nullptr;
+
+WindowsIntegration::WindowsIntegration(QObject *parent)
+    : QObject(parent)
+    , m_mainWindow(nullptr)
+{
+}
+
+WindowsIntegration::~WindowsIntegration()
+{
+}
+
+WindowsIntegration* WindowsIntegration::instance()
+{
+    if (!m_instance) {
+        m_instance = new WindowsIntegration();
+    }
+    return m_instance;
+}
+
+void WindowsIntegration::setTaskbarProgress(int percentage)
+{
+    if (!m_mainWindow) {
+        HWND hwnd = FindWindow(nullptr, L"DimSnap");
+        if (!hwnd) return;
+        m_mainWindow = hwnd;
+    }
+    
+    ITaskbarList3 *pTaskbarList;
+    HRESULT hr = CoCreateInstance(CLSID_TaskbarList, NULL, 
+                                   CLSCTX_INPROC_SERVER, 
+                                   IID_ITaskbarList3, 
+                                   (void**)&pTaskbarList);
+    
+    if (SUCCEEDED(hr)) {
+        pTaskbarList->SetProgressValue(m_mainWindow, percentage, 100);
+        pTaskbarList->SetProgressState(m_mainWindow, 
+                                       percentage > 0 ? TBPF_NORMAL : TBPF_NOPROGRESS);
+        pTaskbarList->Release();
+    }
+}
+
+void WindowsIntegration::flashTaskbarWindow()
+{
+    if (!m_mainWindow) {
+        HWND hwnd = FindWindow(nullptr, L"DimSnap");
+        if (!hwnd) return;
+        m_mainWindow = hwnd;
+    }
+    
+    FLASHWINFO flashInfo;
+    flashInfo.cbSize = sizeof(FLASHWINFO);
+    flashInfo.hwnd = m_mainWindow;
+    flashInfo.dwFlags = FLASHW_TRAY | FLASHW_TIMERNOFG;
+    flashInfo.uCount = 3;
+    flashInfo.dwTimeout = 0;
+    
+    FlashWindowEx(&flashInfo);
+}
+
+void WindowsIntegration::enableAcrylicBlur(HWND hwnd)
+{
+    // Enable acrylic blur effect for Windows 10/11
+    HMODULE user32 = GetModuleHandle(L"user32.dll");
+    if (user32) {
+        auto SetWindowCompositionAttribute = (BOOL(WINAPI*)(HWND, void*))
+            GetProcAddress(user32, "SetWindowCompositionAttribute");
+        
+        if (SetWindowCompositionAttribute) {
+            struct ACCENTPOLICY {
+                int nAccentState;
+                int nFlags;
+                int nColor;
+                int nAnimationId;
+            };
+            
+            struct WINCOMPATTRDATA {
+                int nAttribute;
+                void* pData;
+                int ulDataSize;
+            };
+            
+            ACCENTPOLICY policy = {3, 0x20, 0x00FFFFFF, 0};
+            WINCOMPATTRDATA data = {19, &policy, sizeof(policy)};
+            SetWindowCompositionAttribute(hwnd, &data);
+        }
+    }
+}
+
+void WindowsIntegration::setDarkTitleBar(HWND hwnd)
+{
+    BOOL useDarkMode = TRUE;
+    DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, 
+                          &useDarkMode, sizeof(useDarkMode));
+}
+
+#endif // Q_OS_WIN
+```
+
+### Linux X11/Wayland Support
+
+**include/linuxintegration.h**
+```cpp
+#ifndef LINUXINTEGRATION_H
+#define LINUXINTEGRATION_H
+
+#ifdef Q_OS_LINUX
+
+#include <QObject>
+
+class LinuxIntegration : public QObject
+{
+    Q_OBJECT
+
+public:
+    static LinuxIntegration* instance();
+    
+    // Display server detection
+    bool isWayland();
+    bool isX11();
+    
+    // System tray improvements
+    void setupSystemTray();
+    
+    // Screenshot optimizations
+    QPixmap captureScreenWayland();
+    QPixmap captureScreenX11();
+    
+    // Desktop integration
+    bool registerWithDesktop();
+    
+private:
+    explicit LinuxIntegration(QObject *parent = nullptr);
+    ~LinuxIntegration();
+    
+    static LinuxIntegration *m_instance;
+    bool m_isWayland;
+};
+
+#endif // Q_OS_LINUX
+#endif // LINUXINTEGRATION_H
+```
+
+**src/linuxintegration.cpp**
+```cpp
+#ifdef Q_OS_LINUX
+
+#include "linuxintegration.h"
+#include <QGuiApplication>
+#include <QX11Info>
+#include <QProcess>
+#include <QDebug>
+
+LinuxIntegration* LinuxIntegration::m_instance = nullptr;
+
+LinuxIntegration::LinuxIntegration(QObject *parent)
+    : QObject(parent)
+    , m_isWayland(false)
+{
+    // Detect Wayland
+    QByteArray sessionType = qgetenv("XDG_SESSION_TYPE");
+    if (sessionType == "wayland") {
+        m_isWayland = true;
+    }
+}
+
+LinuxIntegration::~LinuxIntegration()
+{
+}
+
+LinuxIntegration* LinuxIntegration::instance()
+{
+    if (!m_instance) {
+        m_instance = new LinuxIntegration();
+    }
+    return m_instance;
+}
+
+bool LinuxIntegration::isWayland()
+{
+    return m_isWayland;
+}
+
+bool LinuxIntegration::isX11()
+{
+    return !m_isWayland && QX11Info::isPlatformX11();
+}
+
+void LinuxIntegration::setupSystemTray()
+{
+    // On some Linux DEs, system tray needs special handling
+    if (isWayland()) {
+        // Wayland might need different approach
+        qDebug() << "Setting up system tray for Wayland";
+    } else {
+        // X11 system tray
+        qDebug() << "Setting up system tray for X11";
+    }
+}
+
+QPixmap LinuxIntegration::captureScreenWayland()
+{
+    // Wayland screenshot via pipewire or grim
+    QPixmap pixmap;
+    
+    QProcess process;
+    process.start("grim", QStringList() << "-");
+    if (process.waitForFinished(3000)) {
+        QByteArray data = process.readAllStandardOutput();
+        if (!data.isEmpty()) {
+            pixmap.loadFromData(data);
+        }
+    }
+    
+    return pixmap;
+}
+
+QPixmap LinuxIntegration::captureScreenX11()
+{
+    // X11 screenshot via QScreen
+    QScreen *screen = QGuiApplication::primaryScreen();
+    if (screen) {
+        return screen->grabWindow(0);
+    }
+    return QPixmap();
+}
+
+bool LinuxIntegration::registerWithDesktop()
+{
+    // Install .desktop file for application menu
+    QString desktopPath = QStandardPaths::writableLocation(QStandardPaths::ApplicationsLocation);
+    QString desktopFile = desktopPath + "/dimsnap.desktop";
+    
+    QFile file(desktopFile);
+    if (file.open(QIODevice::WriteOnly)) {
+        QTextStream stream(&file);
+        stream << "[Desktop Entry]\n"
+               << "Type=Application\n"
+               << "Name=DimSnap\n"
+               << "Comment=Precision Screenshot Tool\n"
+               << "Exec=" << QCoreApplication::applicationFilePath() << "\n"
+               << "Icon=dimsnap\n"
+               << "Terminal=false\n"
+               << "Categories=Graphics;Utility;\n"
+               << "StartupNotify=true\n";
+        file.close();
+        return true;
+    }
+    
+    return false;
+}
+
+#endif // Q_OS_LINUX
+```
+
+## Step 3: macOS Native Integration
+
+**include/macintegration.h**
+```cpp
+#ifndef MACINTEGRATION_H
+#define MACINTEGRATION_H
+
+#ifdef Q_OS_MAC
+
+#include <QObject>
+
+class MacIntegration : public QObject
+{
+    Q_OBJECT
+
+public:
+    static MacIntegration* instance();
+    
+    // Menu bar integration
+    void setupMenuBar();
+    void setDockIcon(bool visible);
+    void bounceDockIcon();
+    
+    // Native notifications
+    void sendNativeNotification(const QString &title, const QString &message);
+    
+    // Dark mode detection
+    bool isDarkModeEnabled();
+    
+    // Retina support
+    qreal getBackingScaleFactor();
+    
+private:
+    explicit MacIntegration(QObject *parent = nullptr);
+    ~MacIntegration();
+    
+    static MacIntegration *m_instance;
+};
+
+#endif // Q_OS_MAC
+#endif // MACINTEGRATION_H
+```
+
+**src/macintegration.mm** (Objective-C++ for macOS)
+```objective-cpp
+#ifdef Q_OS_MAC
+
+#import "macintegration.h"
+#import <Cocoa/Cocoa.h>
+#include <QDebug>
+
+MacIntegration* MacIntegration::m_instance = nullptr;
+
+MacIntegration::MacIntegration(QObject *parent)
+    : QObject(parent)
+{
+}
+
+MacIntegration::~MacIntegration()
+{
+}
+
+MacIntegration* MacIntegration::instance()
+{
+    if (!m_instance) {
+        m_instance = new MacIntegration();
+    }
+    return m_instance;
+}
+
+void MacIntegration::setupMenuBar()
+{
+    // Create application menu
+    id menubar = [NSMenu new];
+    id appMenuItem = [NSMenuItem new];
+    [menubar addItem:appMenuItem];
+    [NSApp setMainMenu:menubar];
+    
+    id appMenu = [NSMenu new];
+    NSString* appName = [[NSProcessInfo processInfo] processName];
+    id quitTitle = [NSString stringWithFormat:@"Quit %@", appName];
+    id quitMenuItem = [[NSMenuItem alloc] initWithTitle:quitTitle
+                                                 action:@selector(terminate:)
+                                          keyEquivalent:@"q"];
+    [appMenu addItem:quitMenuItem];
+    [appMenuItem setSubmenu:appMenu];
+}
+
+void MacIntegration::setDockIcon(bool visible)
+{
+    NSApplication *app = [NSApplication sharedApplication];
+    if (visible) {
+        [app setApplicationIconImage:nil];
+    } else {
+        [app setApplicationIconImage:nil];
+    }
+}
+
+void MacIntegration::bounceDockIcon()
+{
+    NSApplication *app = [NSApplication sharedApplication];
+    [app requestUserAttention:NSApplicationRequestUserAttentionCritical];
+}
+
+void MacIntegration::sendNativeNotification(const QString &title, const QString &message)
+{
+    NSUserNotification *notification = [[NSUserNotification alloc] init];
+    notification.title = title.toNSString();
+    notification.informativeText = message.toNSString();
+    notification.soundName = NSUserNotificationDefaultSoundName;
+    
+    [[NSUserNotificationCenter defaultUserNotificationCenter] 
+        deliverNotification:notification];
+}
+
+bool MacIntegration::isDarkModeEnabled()
+{
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+    NSDictionary *dict = [defaults persistentDomainForName:NSGlobalDomain];
+    id style = [dict objectForKey:@"AppleInterfaceStyle"];
+    return (style && [@"Dark" isEqualToString:style]);
+}
+
+qreal MacIntegration::getBackingScaleFactor()
+{
+    NSWindow *window = [NSApp mainWindow];
+    if (window) {
+        return [window backingScaleFactor];
+    }
+    
+    NSScreen *screen = [NSScreen mainScreen];
+    return [screen backingScaleFactor];
+}
+
+#endif // Q_OS_MAC
+```
+
+## Step 4: Platform-Aware Capture Overlay
+
+**src/captureoverlay.cpp** (add platform detection)
+```cpp
+#include "platformmanager.h"
+
+void CaptureOverlay::setupOverlay()
+{
+    // Make window fullscreen and transparent
+    setWindowFlags(Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint);
+    setAttribute(Qt::WA_TranslucentBackground);
+    setAttribute(Qt::WA_DeleteOnClose);
+    
+    // Platform-specific optimizations
+    PlatformManager *pm = PlatformManager::instance();
+    
+    if (pm->currentPlatform() == PlatformManager::macOS) {
+        // macOS specific: use native fullscreen
+        setWindowFlags(windowFlags() | Qt::WindowFullscreenButtonHint);
+        
+        // Handle retina displays
+        qreal scaleFactor = pm->devicePixelRatio();
+        if (scaleFactor > 1.0) {
+            // Enable high DPI scaling
+            setAttribute(Qt::WA_AcceptTouchEvents);
+        }
+    }
+    else if (pm->currentPlatform() == PlatformManager::Linux) {
+        if (pm->isWayland()) {
+            // Wayland specific: use different screenshot method
+            qDebug() << "Running on Wayland - using pipewire for capture";
+        }
+    }
+    else if (pm->currentPlatform() == PlatformManager::Windows) {
+        // Windows specific: handle DPI scaling
+        setAttribute(Qt::WA_NativeWindow);
+        
+        // Enable acrylic blur if supported
+        #ifdef Q_OS_WIN
+        if (pm->isWindows10OrGreater()) {
+            HWND hwnd = reinterpret_cast<HWND>(winId());
+            WindowsIntegration::instance()->enableAcrylicBlur(hwnd);
+            
+            if (pm->isDarkModeEnabled()) {
+                WindowsIntegration::instance()->setDarkTitleBar(hwnd);
+            }
+        }
+        #endif
+    }
+    
+    // Get the virtual desktop geometry (all monitors)
+    QDesktopWidget *desktop = QApplication::desktop();
+    QRect screenGeometry = desktop->geometry();
+    setGeometry(screenGeometry);
+    
+    // Capture the original screen for dimming effect
+    m_originalScreen = grabScreen();
+    
+    // Set focus
+    setFocusPolicy(Qt::StrongFocus);
+    setFocus();
+    
+    // Show fullscreen
+    showFullScreen();
+    
+    qDebug() << "Capture overlay shown on platform:" << pm->platformName();
+}
+```
+
+## Step 5: Installer Configuration
+
+### Windows Installer (NSIS Script)
+
+**installers/windows/dimsnap.nsi**
+```nsis
+; DimSnap Windows Installer
+!include "MUI2.nsh"
+!include "FileFunc.nsh"
+
+; Installer Information
+Name "DimSnap"
+OutFile "DimSnap-Setup.exe"
+InstallDir "$PROGRAMFILES\DimSnap"
+InstallDirRegKey HKLM "Software\DimSnap" "Install_Dir"
+RequestExecutionLevel admin
+
+; Modern UI Settings
+!define MUI_ABORTWARNING
+!define MUI_ICON "dimsnap.ico"
+!define MUI_UNICON "dimsnap.ico"
+
+; Pages
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_LICENSE "LICENSE.txt"
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+
+; Languages
+!insertmacro MUI_LANGUAGE "English"
+
+; Installer Sections
+Section "DimSnap (required)"
+    SectionIn RO
+    
+    ; Set output path
+    SetOutPath "$INSTDIR"
+    
+    ; Files to install
+    File "..\..\build\dimsnap.exe"
+    File "..\..\build\*.dll"
+    File "dimsnap.ico"
+    
+    ; Create shortcuts
+    CreateDirectory "$SMPROGRAMS\DimSnap"
+    CreateShortCut "$SMPROGRAMS\DimSnap\DimSnap.lnk" "$INSTDIR\dimsnap.exe" "" "$INSTDIR\dimsnap.ico" 0
+    CreateShortCut "$DESKTOP\DimSnap.lnk" "$INSTDIR\dimsnap.exe" "" "$INSTDIR\dimsnap.ico" 0
+    
+    ; Write registry
+    WriteRegStr HKLM "Software\DimSnap" "Install_Dir" "$INSTDIR"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\DimSnap" \
+                    "DisplayName" "DimSnap"
+    WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\DimSnap" \
+                    "UninstallString" '"$INSTDIR\uninstall.exe"'
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\DimSnap" \
+                    "NoModify" 1
+    WriteRegDWORD HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\DimSnap" \
+                    "NoRepair" 1
+    
+    ; Create uninstaller
+    WriteUninstaller "$INSTDIR\uninstall.exe"
+SectionEnd
+
+; Uninstaller
+Section "Uninstall"
+    ; Remove files
+    Delete "$INSTDIR\dimsnap.exe"
+    Delete "$INSTDIR\*.dll"
+    Delete "$INSTDIR\uninstall.exe"
+    Delete "$INSTDIR\dimsnap.ico"
+    RMDir "$INSTDIR"
+    
+    ; Remove shortcuts
+    Delete "$SMPROGRAMS\DimSnap\*.lnk"
+    RMDir "$SMPROGRAMS\DimSnap"
+    Delete "$DESKTOP\DimSnap.lnk"
+    
+    ; Remove registry
+    DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\DimSnap"
+    DeleteRegKey HKLM "Software\DimSnap"
+SectionEnd
+```
+
+### Linux AppImage Build
+
+**installers/linux/AppImageBuilder.yml**
+```yaml
+app:
+  name: DimSnap
+  version: 1.0.0
+  exec: dimsnap
+  icon: dimsnap.png
+  
+build:
+  cmake: 
+    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_BUILD_TYPE=Release
+  
+files:
+  include:
+    - /usr/bin/dimsnap
+    - /usr/share/applications/dimsnap.desktop
+    - /usr/share/icons/hicolor/128x128/apps/dimsnap.png
+    - /usr/share/doc/dimsnap/LICENSE
+  
+  exclude:
+    - /usr/lib/debug
+    
+appimage:
+  update-information: gh-releases-zsync|DimSnap|DimSnap|latest|DimSnap-*.AppImage.zsync
+```
+
+### macOS DMG Creation Script
+
+**installers/macos/create_dmg.sh**
+```bash
+#!/bin/bash
+
+# DimSnap macOS DMG Creator
+APP_NAME="DimSnap"
+APP_VERSION="1.0.0"
+BUILD_DIR="../../build"
+DMG_NAME="${APP_NAME}-${APP_VERSION}.dmg"
+
+# Create DMG structure
+mkdir -p dmg
+cp -r "${BUILD_DIR}/${APP_NAME}.app" dmg/
+
+# Create Applications symlink
+ln -s /Applications dmg/Applications
+
+# Create background
+mkdir -p dmg/.background
+cp background.png dmg/.background/
+
+# Create DMG
+hdiutil create -volname "${APP_NAME}" \
+               -srcfolder dmg \
+               -ov -format UDZO \
+               "${DMG_NAME}"
+
+# Clean up
+rm -rf dmg
+
+echo "Created ${DMG_NAME}"
+```
+
+## Step 6: Cross-Platform CMake Configuration
+
+**CMakeLists.txt** (enhanced)
+```cmake
+cmake_minimum_required(VERSION 3.20)
+project(DimSnap VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
+# Set application metadata
+set(APP_NAME "DimSnap")
+set(APP_VERSION "1.0.0")
+set(APP_ICON "resources/icons/dimsnap.ico")
+
+# Platform detection
+if(WIN32)
+    set(PLATFORM "Windows")
+elseif(APPLE)
+    set(PLATFORM "macOS")
+elseif(UNIX AND NOT APPLE)
+    set(PLATFORM "Linux")
+endif()
+
+message(STATUS "Building for ${PLATFORM}")
+
+# Find Qt6
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets Gui)
+
+# Source files
+set(SOURCES
+    src/main.cpp
+    src/mainwindow.cpp
+    src/systemtray.cpp
+    src/hotkeymanager.cpp
+    src/captureoverlay.cpp
+    src/fixedsizerubberband.cpp
+    src/dimensioninputdialog.cpp
+    src/screencapture.cpp
+    src/unitconverter.cpp
+    src/settings.cpp
+    src/settingsdialog.cpp
+    src/notificationtoast.cpp
+    src/platformmanager.cpp
+    ${qhotkey_SOURCE_DIR}/QHotkey/qhotkey.cpp
+)
+
+# Platform-specific sources
+if(WIN32)
+    list(APPEND SOURCES
+        src/windowsintegration.cpp
+    )
+elseif(APPLE)
+    list(APPEND SOURCES
+        src/macintegration.mm
+    )
+elseif(UNIX AND NOT APPLE)
+    list(APPEND SOURCES
+        src/linuxintegration.cpp
+    )
+endif()
+
+# Header files
+set(HEADERS
+    include/mainwindow.h
+    include/systemtray.h
+    include/hotkeymanager.h
+    include/captureoverlay.h
+    include/fixedsizerubberband.h
+    include/dimensioninputdialog.h
+    include/screencapture.h
+    include/unitconverter.h
+    include/settings.h
+    include/settingsdialog.h
+    include/notificationtoast.h
+    include/platformmanager.h
+    ${qhotkey_SOURCE_DIR}/QHotkey/qhotkey.h
+)
+
+# Platform-specific headers
+if(WIN32)
+    list(APPEND HEADERS
+        include/windowsintegration.h
+    )
+elseif(APPLE)
+    list(APPEND HEADERS
+        include/macintegration.h
+    )
+elseif(UNIX AND NOT APPLE)
+    list(APPEND HEADERS
+        include/linuxintegration.h
+    )
+endif()
+
+# Add QHotkey
+include(FetchContent)
+FetchContent_Declare(
+    QHotkey
+    GIT_REPOSITORY https://github.com/Skycoder42/QHotkey.git
+    GIT_TAG master
+)
+FetchContent_MakeAvailable(QHotkey)
+
+# Create executable
+add_executable(dimsnap ${SOURCES} ${HEADERS})
+
+# Include directories
+target_include_directories(dimsnap PRIVATE 
+    include
+    ${qhotkey_SOURCE_DIR}
+)
+
+# Link libraries
+target_link_libraries(dimsnap Qt6::Core Qt6::Widgets Qt6::Gui)
+
+# Platform-specific linker flags
+if(APPLE)
+    target_link_libraries(dimsnap "-framework Cocoa")
+    target_link_libraries(dimsnap "-framework Foundation")
+    
+    # Create macOS bundle
+    set_target_properties(dimsnap PROPERTIES
+        MACOSX_BUNDLE TRUE
+        MACOSX_BUNDLE_INFO_PLIST ${CMAKE_SOURCE_DIR}/resources/Info.plist
+        MACOSX_BUNDLE_ICON_FILE dimsnap.icns
+    )
+elseif(WIN32)
+    # Windows specific
+    target_link_libraries(dimsnap dwmapi shell32)
+    
+    # Add Windows icon
+    set(APP_ICON_RESOURCE_WINDOWS "${CMAKE_SOURCE_DIR}/resources/dimsnap.rc")
+    target_sources(dimsnap PRIVATE ${APP_ICON_RESOURCE_WINDOWS})
+endif()
+
+# Install rules
+install(TARGETS dimsnap DESTINATION bin)
+
+if(WIN32)
+    install(FILES ${CMAKE_SOURCE_DIR}/installers/windows/dimsnap.ico DESTINATION .)
+elseif(APPLE)
+    install(FILES ${CMAKE_SOURCE_DIR}/resources/dimsnap.icns DESTINATION .)
+elseif(UNIX)
+    install(FILES ${CMAKE_SOURCE_DIR}/resources/dimsnap.desktop DESTINATION share/applications)
+    install(FILES ${CMAKE_SOURCE_DIR}/resources/icons/dimsnap.png DESTINATION share/icons/hicolor/128x128/apps)
+endif()
+```
+
+## Step 7: Cross-Platform Build Scripts
+
+**build_all.sh**
+```bash
+#!/bin/bash
+
+# DimSnap Cross-Platform Build Script
+VERSION="1.0.0"
+
+echo "Building DimSnap ${VERSION} for all platforms"
+
+# Windows build
+echo "Building for Windows..."
+mkdir -p build/windows
+cd build/windows
+cmake ../.. -DCMAKE_TOOLCHAIN_FILE=../../cmake/mingw-toolchain.cmake
+cmake --build . --config Release
+cd ../..
+
+# macOS build
+echo "Building for macOS..."
+mkdir -p build/macos
+cd build/macos
+cmake ../.. -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+cmake --build . --config Release
+cd ../..
+
+# Linux build
+echo "Building for Linux..."
+mkdir -p build/linux
+cd build/linux
+cmake ../.. -DCMAKE_BUILD_TYPE=Release
+cmake --build .
+cd ../..
+
+echo "Build complete! Packages available in installers/"
+```
+
+## Testing Phase 5
+
+Now DimSnap is truly cross-platform:

@@ -1,0 +1,140 @@
+[
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/dimsnap_autogen/mocs_compilation.cpp.o -c /home/albert/Desktop/dimsnap/build/dimsnap_autogen/mocs_compilation.cpp",
+  "file": "/home/albert/Desktop/dimsnap/build/dimsnap_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/dimsnap.dir/dimsnap_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/main.cpp.o -c /home/albert/Desktop/dimsnap/src/main.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/main.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/mainwindow.cpp.o -c /home/albert/Desktop/dimsnap/src/mainwindow.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/mainwindow.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/mainwindow.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/systemtray.cpp.o -c /home/albert/Desktop/dimsnap/src/systemtray.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/systemtray.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/systemtray.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/hotkeymanager.cpp.o -c /home/albert/Desktop/dimsnap/src/hotkeymanager.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/hotkeymanager.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/hotkeymanager.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/captureoverlay.cpp.o -c /home/albert/Desktop/dimsnap/src/captureoverlay.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/captureoverlay.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/captureoverlay.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/fixedsizerubberband.cpp.o -c /home/albert/Desktop/dimsnap/src/fixedsizerubberband.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/fixedsizerubberband.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/fixedsizerubberband.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/dimensioninputdialog.cpp.o -c /home/albert/Desktop/dimsnap/src/dimensioninputdialog.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/dimensioninputdialog.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/dimensioninputdialog.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/screencapture.cpp.o -c /home/albert/Desktop/dimsnap/src/screencapture.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/screencapture.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/screencapture.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/modeselector.cpp.o -c /home/albert/Desktop/dimsnap/src/modeselector.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/modeselector.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/modeselector.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/unitconverter.cpp.o -c /home/albert/Desktop/dimsnap/src/unitconverter.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/unitconverter.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/unitconverter.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/unitselector.cpp.o -c /home/albert/Desktop/dimsnap/src/unitselector.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/unitselector.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/unitselector.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/settings.cpp.o -c /home/albert/Desktop/dimsnap/src/settings.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/settings.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/settings.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/settingsdialog.cpp.o -c /home/albert/Desktop/dimsnap/src/settingsdialog.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/settingsdialog.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/settingsdialog.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/notificationtoast.cpp.o -c /home/albert/Desktop/dimsnap/src/notificationtoast.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/notificationtoast.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/notificationtoast.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/multimonitormanager.cpp.o -c /home/albert/Desktop/dimsnap/src/multimonitormanager.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/multimonitormanager.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/multimonitormanager.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/selectionrubberband.cpp.o -c /home/albert/Desktop/dimsnap/src/selectionrubberband.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/selectionrubberband.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/selectionrubberband.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/platformmanager.cpp.o -c /home/albert/Desktop/dimsnap/src/platformmanager.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/platformmanager.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/platformmanager.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/src/linuxintegration.cpp.o -c /home/albert/Desktop/dimsnap/src/linuxintegration.cpp",
+  "file": "/home/albert/Desktop/dimsnap/src/linuxintegration.cpp",
+  "output": "CMakeFiles/dimsnap.dir/src/linuxintegration.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/albert/Desktop/dimsnap/build/dimsnap_autogen/include -I/home/albert/Desktop/dimsnap/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -o CMakeFiles/dimsnap.dir/dimsnap_autogen/3YJK5W5UP7/qrc_resources.cpp.o -c /home/albert/Desktop/dimsnap/build/dimsnap_autogen/3YJK5W5UP7/qrc_resources.cpp",
+  "file": "/home/albert/Desktop/dimsnap/build/dimsnap_autogen/3YJK5W5UP7/qrc_resources.cpp",
+  "output": "CMakeFiles/dimsnap.dir/dimsnap_autogen/3YJK5W5UP7/qrc_resources.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_SIGNALS_SLOTS_KEYWORDS -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build/qhotkey_autogen/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -fPIC -o CMakeFiles/qhotkey.dir/qhotkey_autogen/mocs_compilation.cpp.o -c /home/albert/Desktop/dimsnap/build/_deps/qhotkey-build/qhotkey_autogen/mocs_compilation.cpp",
+  "file": "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build/qhotkey_autogen/mocs_compilation.cpp",
+  "output": "_deps/qhotkey-build/CMakeFiles/qhotkey.dir/qhotkey_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_SIGNALS_SLOTS_KEYWORDS -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build/qhotkey_autogen/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -fPIC -o CMakeFiles/qhotkey.dir/QHotkey/qhotkey.cpp.o -c /home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey/qhotkey.cpp",
+  "file": "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey/qhotkey.cpp",
+  "output": "_deps/qhotkey-build/CMakeFiles/qhotkey.dir/QHotkey/qhotkey.cpp.o"
+},
+{
+  "directory": "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build",
+  "command": "/usr/bin/c++ -DQT_CORE_LIB -DQT_GUI_LIB -DQT_NO_SIGNALS_SLOTS_KEYWORDS -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-build/qhotkey_autogen/include -I/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -g -std=gnu++17 -fPIC -fPIC -o CMakeFiles/qhotkey.dir/QHotkey/qhotkey_x11.cpp.o -c /home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey/qhotkey_x11.cpp",
+  "file": "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-src/QHotkey/qhotkey_x11.cpp",
+  "output": "_deps/qhotkey-build/CMakeFiles/qhotkey.dir/QHotkey/qhotkey_x11.cpp.o"
+}
+]

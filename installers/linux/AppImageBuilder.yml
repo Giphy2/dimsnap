@@ -1,0 +1,23 @@
+app:
+  name: DimSnap
+  version: 1.0.0
+  exec: dimsnap
+  icon: dimsnap.png
+  
+build:
+  cmake: 
+    -DCMAKE_INSTALL_PREFIX=/usr
+    -DCMAKE_BUILD_TYPE=Release
+  
+files:
+  include:
+    - /usr/bin/dimsnap
+    - /usr/share/applications/dimsnap.desktop
+    - /usr/share/icons/hicolor/128x128/apps/dimsnap.png
+    - /usr/share/doc/dimsnap/LICENSE
+  
+  exclude:
+    - /usr/lib/debug
+    
+appimage:
+  update-information: gh-releases-zsync|DimSnap|DimSnap|latest|DimSnap-*.AppImage.zsync

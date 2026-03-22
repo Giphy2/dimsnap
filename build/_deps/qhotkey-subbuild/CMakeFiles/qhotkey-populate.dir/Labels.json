@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/CMakeFiles/qhotkey-populate"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/CMakeFiles/qhotkey-populate.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/CMakeFiles/qhotkey-populate-complete.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-build.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-configure.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-download.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-install.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-mkdir.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-patch.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-test.rule"
+		},
+		{
+			"file" : "/home/albert/Desktop/dimsnap/build/_deps/qhotkey-subbuild/qhotkey-populate-prefix/src/qhotkey-populate-stamp/qhotkey-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"qhotkey-populate"
+		],
+		"name" : "qhotkey-populate"
+	}
+}
